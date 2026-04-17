@@ -22,18 +22,15 @@
       --shadow:    0 8px 40px rgba(26,46,74,.13);
     }
 
-    html, body {
-      height: 100%;
-    }
-
     body {
       font-family: 'Inter', sans-serif;
       background: var(--gray-bg);
       color: var(--text-main);
-      min-height: 100%;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     /* ── HEADER ── */
@@ -393,12 +390,28 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 40px 24px 44px;
+      padding: 44px 24px 48px;
       gap: 14px;
     }
 
     .success-overlay.show { display: flex; }
     .card-body.hide { display: none; }
+    .card-top.hide { display: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 380px) {
+      .hero { padding: 24px 16px 60px; }
+      .hero h1 { font-size: 1.4rem; }
+      .card-wrap { padding: 0 12px; }
+      .card-body { padding: 20px 16px 24px; }
+      .header-logo span { font-size: 1.1rem; }
+      .header-badge { font-size: .62rem; padding: 5px 10px; }
+    }
+
+    @media (max-height: 600px) and (orientation: landscape) {
+      .hero { padding: 16px 20px 48px; }
+      .card-wrap { margin: -36px auto 24px; }
+    }
 
     .success-icon {
       width: 76px; height: 76px;
@@ -460,7 +473,7 @@
   <div class="card-wrap">
     <div class="card">
 
-      <div class="card-top">
+      <div class="card-top" id="cardTop">
         <div class="card-top-icon">
           <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
@@ -582,6 +595,7 @@
 
       setTimeout(() => {
         document.getElementById('protocol').textContent = 'CFZ-' + Date.now().toString(36).toUpperCase();
+        document.getElementById('cardTop').classList.add('hide');
         document.getElementById('cardBody').classList.add('hide');
         document.getElementById('successOverlay').classList.add('show');
       }, 1800);
